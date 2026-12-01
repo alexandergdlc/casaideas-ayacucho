@@ -15,4 +15,16 @@ import type { DeepPartial, SiteConfig } from './config';
  *
  * Operational switches and integrations belong in Admin → Settings.
  */
-export const storeOverrides: DeepPartial<SiteConfig> = {};
+export const storeOverrides: DeepPartial<SiteConfig> = {
+  storeName: 'CASAIDEAS AYACUCHO',
+  currency: 'pen',
+  timeZone: 'America/Lima',
+  shipping: {
+    zones: [{
+      countries: ['PE'],
+      rates: [{ label: 'Envío estándar', amountCents: 990 }],
+      freeOverCents: 9900,
+    }],
+  },
+  discounts: { enabled: false },
+};

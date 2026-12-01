@@ -9,8 +9,8 @@
  */
 @theme {
   /* Primary brand — solid buttons, primary actions, focus ring */
-  --color-brand: #111827;        /* swap for your brand color */
-  --color-brand-hover: #374151;  /* hover shade of the above */
+  --color-brand: #25483d;        /* swap for your brand color */
+  --color-brand-hover: #18352d;  /* hover shade of the above */
 
   /* Body text. Tokenized alongside --color-paper: a theme that changes the page
      colour must be able to change the text colour with it, and a hardcoded
@@ -18,10 +18,10 @@
   --color-ink: #111827;
 
   /* Accent — text links */
-  --color-accent: #2563eb;
+  --color-accent: #365d46;
 
   /* Surfaces — warm paper background + hairline rules (editorial minimal) */
-  --color-paper: #faf8f4;
+  --color-paper: #faf7ef;
   --color-line: #e7e2d9;
 
   /* Raised panels: cards, form wells, the checkout summary. Distinct from

@@ -6,7 +6,7 @@ import { getConfig } from '../../config';
 import { setSetting, getSetting, getStoreSettings } from '../../features/settings/db';
 import { normalizeTimeZone, allTimeZones } from '../../features/settings/timeZone';
 import { setAdminPassword, adminPasswordHash } from '../../features/auth/admin';
-import { signSession } from '../../features/auth/session';
+import { constantTimeEqual, signSession } from '../../features/auth/session';
 import { catalogIsEmpty, seedDemoCatalog } from '../../features/seed/demo';
 import { CACHE_TAG } from '../../features/cache/tags';
 import { purgeCacheTags } from '../../features/cache/purge';
@@ -31,6 +31,10 @@ if (Astro.request.method === 'POST') {
   const hasPasswordAlready = !!(await getSetting(env.DB, 'admin_password_hash'));
   // Middleware sets adminEmail only after verifying the Access JWT — a safe signal.
   const behindAccess = !!Astro.locals.adminEmail;
+  if (!import.meta.env.DEV && !behindAccess && !hasPasswordAlready &&
+      (!env.ADMIN_SETUP_CODE || !constantTimeEqual(String(form.get('setup_code') ?? ''), env.ADMIN_SETUP_CODE))) {
+    return new Response('Se requiere el código de configuración de Cloudflare.', { status: 403 });
+  }
 
   // Validate everything BEFORE persisting anything, so a bad field never half-saves.
   if (!tz) timeZoneError = 'Enter a valid IANA time zone, such as UTC or America/New_York.';
@@ -101,7 +105,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
         <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Store basics</h2>
         <div class="mt-4 flex flex-wrap items-end gap-3">
           <label class="flex flex-col gap-1 text-xs uppercase tracking-widest text-gray-400">
-            Store name
+            Nombre de la tienda
             <input
               type="text"
               name="store_name"
@@ -140,7 +144,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
       <section class="rounded-lg border border-line bg-white p-5">
         <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Admin password</h2>
         <p class="mt-1 text-sm text-gray-500">
-          Password for <code class="rounded bg-gray-100 px-1">/admin/login</code> — stored hashed
+          Contraseña para <code class="rounded bg-gray-100 px-1">/admin/login</code> — stored hashed
           (PBKDF2), never plaintext.{' '}
           {hasPassword ? 'A password is already set; leave blank to keep it.' : 'Required to finish.'}
           {' '}Cloudflare Access is the recommended production auth; this is the simpler stopgap.
@@ -169,6 +173,13 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
         </p>
       </section>
 
+      {!import.meta.env.DEV && !hasPassword && !Astro.locals.adminEmail && (
+        <label class="block">
+          <span class="mb-1 block text-sm font-medium">Código de configuración de Cloudflare</span>
+          <input type="password" name="setup_code" required autocomplete="off"
+            class="w-full rounded-md border border-line px-3 py-2" />
+        </label>
+      )}
       {/* ── Optional demo catalog + single finish button ─────────────────────── */}
       {catalogEmpty && (
         <label class="flex items-start gap-2 text-sm text-gray-600">
@@ -187,7 +198,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
         type="submit"
         class="w-fit rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-hover"
       >
-        Finish setup
+        Guardar configuración
       </button>
     </form>
   </div>

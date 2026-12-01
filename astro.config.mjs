@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
@@ -28,9 +29,9 @@ const themeStamp = {
   hooks: {
     'astro:build:done': async () => {
       const { writeFileSync, mkdirSync } = await import('node:fs');
-      mkdirSync(new URL('./dist', import.meta.url).pathname, { recursive: true });
+      mkdirSync(fileURLToPath(new URL('./dist', import.meta.url)), { recursive: true });
       writeFileSync(
-        new URL('./dist/theme.json', import.meta.url).pathname,
+        fileURLToPath(new URL('./dist/theme.json', import.meta.url)),
         `${JSON.stringify({ theme: theme.id }, null, 2)}\n`,
       );
     },
@@ -39,6 +40,8 @@ const themeStamp = {
 
 export default defineConfig({
   output: 'server',
+  // Authentication and carts use their own cookies; no Astro session binding is needed.
+  session: { driver: 'memory' },
   integrations: [themeStamp],
   // Replaced by the equivalent middleware guard so the bearer-capability
   // /pay/otk_… form can support clients that omit Origin without weakening

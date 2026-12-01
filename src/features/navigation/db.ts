@@ -35,8 +35,8 @@ export const MENU_CAPS: Record<MenuLocation, number> = { header: 6, footer: 50 }
  * promise has to match what the storefront actually renders.
  */
 export const SINGLETON_LABELS: Record<'home' | 'catalog', string> = {
-  home: 'Home',
-  catalog: 'Shop',
+  home: 'Inicio',
+  catalog: 'Tienda',
 };
 
 /** Label overrides are merchant free text; bound it before it reaches the DOM. */

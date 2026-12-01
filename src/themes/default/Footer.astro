@@ -20,9 +20,10 @@ const { model } = Astro.props;
     class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-6 py-10 text-xs uppercase tracking-widest text-muted"
   >
     <span>&copy; {model.storeName}</span>
+    <span>Proyecto académico independiente</span>
     {
       model.footerLinks.length > 0 && (
-        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <nav aria-label="Pie de página" class="flex flex-wrap items-center gap-x-6 gap-y-3">
           {model.footerLinks.map((link) => (
             <a href={link.href} class="hover:text-brand">
               {link.text}

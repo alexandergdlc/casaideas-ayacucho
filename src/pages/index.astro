@@ -15,5 +15,16 @@ if (homePath) return Astro.rewrite(homePath);
 ---
 
 <Layout>
+  <section class="mb-12 overflow-hidden rounded-lg bg-[#eee5d3] text-[#25483d]">
+    <div class="grid items-center sm:grid-cols-2">
+      <div class="p-7 sm:p-12 lg:p-16">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.19em]">Papelería en Ayacucho</p>
+        <h1 class="max-w-lg font-serif text-4xl leading-tight sm:text-5xl">Ideas para tu escritorio</h1>
+        <p class="mt-4 max-w-sm text-base">Libretas, accesorios y organizadores para estudiar, trabajar y crear.</p>
+        <a href="/products" class="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-semibold text-on-brand hover:bg-brand-hover">Ver catálogo</a>
+      </div>
+      <img class="h-48 w-full object-cover sm:h-full sm:max-h-96" src="/images/catalogo/organizador-bambu.jpg" alt="Organizador de escritorio de bambú" width="512" height="512" fetchpriority="high" />
+    </div>
+  </section>
   <ProductList />
 </Layout>

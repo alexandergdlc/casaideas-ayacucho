@@ -98,6 +98,7 @@ declare namespace Cloudflare {
     // magic-link login token + session cookies (HMAC). Set via wrangler secret;
     // never commit the value.
     AUTH_SECRET?: string;
+    ADMIN_SETUP_CODE?: string;
     // Optional dedicated secret for the signed post-deploy cache purge. Prefer
     // this on long-lived instances so deploy access never requires distributing
     // or rotating AUTH_SECRET. The deploy command accepts AUTH_SECRET as a
