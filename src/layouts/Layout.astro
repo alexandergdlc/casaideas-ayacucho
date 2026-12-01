@@ -163,7 +163,7 @@ const shell = buildShellModel({
           <button
             type="button"
             data-cart-close
-            aria-label="Close cart"
+            aria-label="Cerrar carrito"
             class="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-3xl leading-none text-faint transition-colors hover:bg-surface hover:text-brand"
           >
             &times;
@@ -262,7 +262,7 @@ const shell = buildShellModel({
           const form = e.target;
           if (!(form instanceof HTMLFormElement)) return;
           if ((form.getAttribute('action') || '') !== '/api/cart') return;
-          // Opt-out: "Buy now" adds to cart then navigates to the full /cart page —
+          // Opt-out: "Comprar ahora" adds to cart then navigates to the full /cart page —
           // let it do the native post + redirect, no drawer. The flag can sit on the
           // form (separate buy-now form) or on the clicked button (shared options form).
           if (form.hasAttribute('data-fullpage')) return;

@@ -58,7 +58,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
 
 <section class="mb-8 rounded-lg border border-line">
   <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
-    <h2 class="font-serif text-lg tracking-tight">Refunds</h2>
+    <h2 class="font-serif text-lg tracking-tight">Reembolsos</h2>
     {
       state !== 'none' && (
         <span
@@ -69,7 +69,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
               : 'bg-amber-50 text-amber-800 ring-amber-200',
           ]}
         >
-          {state === 'full' ? 'Refunded' : 'Partially refunded'}
+          {state === 'full' ? 'Reembolsado' : 'Reembolso parcial'}
         </span>
       )
     }
@@ -79,7 +79,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
     reviewOpen && (
       <div class="border-b border-line bg-amber-50 px-5 py-4">
         <p class="text-sm text-amber-900">
-          <strong>Needs review.</strong>{' '}
+          <strong>Requiere revisión.</strong>{' '}
           {REVIEW_COPY[order.refund_review_reason!] ?? order.refund_review_reason}
         </p>
         <form method="POST" action={`/api/admin/orders/${order.public_id}`} class="mt-3">
@@ -88,7 +88,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
             type="submit"
             class="rounded-md border border-amber-300 bg-surface px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-amber-900 hover:bg-amber-100"
           >
-            Mark reviewed
+            Marcar como revisado
           </button>
         </form>
       </div>
@@ -97,13 +97,13 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
 
   <dl class="grid grid-cols-2 gap-x-8 gap-y-3 px-5 py-4 text-sm sm:grid-cols-3">
     <div>
-      <dt class="text-xs uppercase tracking-widest text-faint">Order total</dt>
+      <dt class="text-xs uppercase tracking-widest text-faint">Total del pedido</dt>
       <dd class="tabular-nums">{formatPrice(order.amount_total_cents, order.currency)}</dd>
     </div>
     {
       order.provider_refunded_cents > 0 && (
         <div>
-          <dt class="text-xs uppercase tracking-widest text-faint">Through provider</dt>
+          <dt class="text-xs uppercase tracking-widest text-faint">Mediante el proveedor</dt>
           <dd class="tabular-nums">
             {formatPrice(order.provider_refunded_cents, order.currency)}
           </dd>
@@ -113,7 +113,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
     {
       order.external_refunded_cents > 0 && (
         <div>
-          <dt class="text-xs uppercase tracking-widest text-faint">Recorded by hand</dt>
+          <dt class="text-xs uppercase tracking-widest text-faint">Registrado manualmente</dt>
           <dd class="tabular-nums">
             {formatPrice(order.external_refunded_cents, order.currency)}
           </dd>
@@ -121,15 +121,15 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
       )
     }
     <div>
-      <dt class="text-xs uppercase tracking-widest text-faint">Total refunded</dt>
+      <dt class="text-xs uppercase tracking-widest text-faint">Total reembolsado</dt>
       <dd class="font-medium tabular-nums">{formatPrice(order.refunded_cents, order.currency)}</dd>
     </div>
     <div>
-      <dt class="text-xs uppercase tracking-widest text-faint">Refundable left</dt>
+      <dt class="text-xs uppercase tracking-widest text-faint">Saldo reembolsable</dt>
       <dd class="tabular-nums">{formatPrice(remaining, order.currency)}</dd>
     </div>
     <div>
-      <dt class="text-xs uppercase tracking-widest text-faint">Net</dt>
+      <dt class="text-xs uppercase tracking-widest text-faint">Neto</dt>
       <dd class="font-medium tabular-nums">
         {formatPrice(order.amount_total_cents - order.refunded_cents, order.currency)}
       </dd>
@@ -160,7 +160,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
               <span class="font-mono text-xs text-faint">{r.provider_refund_id}</span>
             )}
             {reversed.has(r.id) && (
-              <span class="text-xs uppercase tracking-widest text-faint">Voided</span>
+              <span class="text-xs uppercase tracking-widest text-faint">Anulado</span>
             )}
             <span class="w-full text-xs text-muted">
               {[r.reason, r.note].filter(Boolean).join(' — ')}
@@ -182,7 +182,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
                     type="submit"
                     class="text-xs uppercase tracking-widest text-faint hover:text-red-600"
                   >
-                    Void
+                    Anular
                   </button>
                 </form>
               )}
@@ -211,11 +211,10 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
               type="submit"
               class="rounded-md bg-red-600 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white hover:bg-red-700"
             >
-              Refund {formatPrice(remaining, order.currency)} through provider
+              Reembolsar {formatPrice(remaining, order.currency)} through provider
             </button>
             <p class="mt-2 text-xs text-muted">
-              Sends the money back. For a partial refund, use your provider’s dashboard — it
-              syncs back here automatically.
+              Devuelve el dinero. Para un reembolso parcial usa el panel de tu proveedor y el cambio se sincronizará aquí.
             </p>
           </form>
         )}
@@ -224,7 +223,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
           <form method="POST" action={`/api/admin/orders/${order.public_id}`} class="space-y-2">
             <input type="hidden" name="_action" value="record_refund" />
             <p class="text-xs uppercase tracking-widest text-faint">
-              {isDemo ? 'Mark demo order refunded' : 'Record a refund you already sent'}
+              {isDemo ? 'Marcar el pedido de prueba como reembolsado' : 'Registrar un reembolso ya enviado'}
             </p>
             <div class="flex flex-wrap items-center gap-2">
               <input
@@ -235,21 +234,21 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
                 max={dollars(remaining)}
                 value={dollars(remaining)}
                 required
-                aria-label="Refund amount"
+                aria-label="Importe del reembolso"
                 class="w-28 rounded-md border border-line px-2 py-1.5 text-sm tabular-nums"
               />
               <input
                 type="text"
                 name="note"
-                placeholder="How it was sent (internal)"
-                aria-label="Internal note"
+                placeholder="Medio utilizado (uso interno)"
+                aria-label="Nota interna"
                 class="min-w-48 flex-1 rounded-md border border-line px-2 py-1.5 text-sm"
               />
               <button
                 type="submit"
                 class="rounded-md border border-line px-4 py-2 text-xs font-medium uppercase tracking-wider text-muted hover:border-brand"
               >
-                {isDemo ? 'Mark refunded' : 'Record refund'}
+                {isDemo ? 'Marcar como reembolsado' : 'Registrar reembolso'}
               </button>
             </div>
             <p class="text-xs text-muted">
@@ -264,7 +263,7 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
           <form method="POST" action={`/api/admin/orders/${order.public_id}`} class="space-y-2">
             <input type="hidden" name="_action" value="sync_refund" />
             <p class="text-xs uppercase tracking-widest text-faint">
-              Sync a refund from your provider
+              Sincronizar un reembolso del proveedor
             </p>
             <div class="flex flex-wrap items-center gap-2">
               <input
@@ -274,27 +273,27 @@ const dollars = (cents: number) => (cents / 100).toFixed(2);
                 min="0"
                 max={dollars(order.amount_total_cents)}
                 required
-                aria-label="Total refunded at the provider"
+                aria-label="Total reembolsado por el proveedor"
                 placeholder={dollars(order.amount_total_cents)}
                 class="w-28 rounded-md border border-line px-2 py-1.5 text-sm tabular-nums"
               />
               <input
                 type="text"
                 name="provider_refund_id"
-                placeholder="Provider refund ID (optional)"
-                aria-label="Provider refund ID"
+                placeholder="ID de reembolso del proveedor (opcional)"
+                aria-label="ID de reembolso del proveedor"
                 class="min-w-48 flex-1 rounded-md border border-line px-2 py-1.5 text-sm"
               />
               <button
                 type="submit"
                 class="rounded-md border border-line px-4 py-2 text-xs font-medium uppercase tracking-wider text-muted hover:border-brand"
               >
-                Sync total
+                Sincronizar total
               </button>
             </div>
             <p class="text-xs text-muted">
-              Use this only if a refund you made at the provider never appeared here. Enter the
-              <strong> total refunded so far</strong>, not just the latest amount.
+              Usa esta opción si un reembolso del proveedor no aparece aquí. Ingresa el
+              <strong> total reembolsado hasta ahora</strong>, not just the latest amount.
             </p>
           </form>
         )}

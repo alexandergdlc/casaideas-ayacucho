@@ -48,11 +48,11 @@ const nav: { key: Section; label: string; href: string }[] = [
   { key: 'dashboard', label: 'Resumen', href: '/admin' },
   { key: 'products', label: 'Productos', href: '/admin/products' },
   { key: 'orders', label: 'Pedidos', href: '/admin/orders' },
-  { key: 'customers', label: 'Customers', href: '/admin/customers' },
+  { key: 'customers', label: 'Clientes', href: '/admin/customers' },
   { key: 'categories', label: 'Categorías', href: '/admin/categories' },
   { key: 'pages', label: 'Páginas', href: '/admin/pages' },
-  { key: 'navigation', label: 'Navigation', href: '/admin/navigation' },
-  { key: 'shipping', label: 'Shipping', href: '/admin/shipping' },
+  { key: 'navigation', label: 'Navegación', href: '/admin/navigation' },
+  { key: 'shipping', label: 'Envíos', href: '/admin/shipping' },
   { key: 'media', label: 'Imágenes', href: '/admin/media' },
   { key: 'settings', label: 'Configuración', href: '/admin/settings' },
 ];
@@ -86,7 +86,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
           id="admin-nav"
           data-admin-nav-toggle
           class="peer sr-only"
-          aria-label="Toggle admin sections"
+          aria-label="Mostrar u ocultar secciones del panel"
         />
         <label
           for="admin-nav"
@@ -94,7 +94,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
           class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-md border border-line bg-white/60 px-4 py-3 transition hover:border-brand sm:hidden"
         >
           <span class="flex flex-col gap-0.5">
-            <span class="text-[0.625rem] uppercase tracking-[0.25em] text-gray-400">Admin</span>
+            <span class="text-[0.625rem] uppercase tracking-[0.25em] text-gray-400">Administración</span>
             <span class="font-serif text-lg leading-none tracking-tight text-gray-900">{currentLabel}</span>
           </span>
           <svg
@@ -136,7 +136,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
 
         <div class="mt-4 flex gap-4 text-xs uppercase tracking-widest text-gray-400 sm:mt-8 sm:flex-col sm:gap-2">
           <a href="/" class="hover:text-brand">&larr; View store</a>
-          {showLogout && <a href="/admin/logout" class="hover:text-brand">Log out</a>}
+          {showLogout && <a href="/admin/logout" class="hover:text-brand">Cerrar sesión</a>}
         </div>
       </aside>
 
@@ -148,7 +148,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
               class="mb-6 flex items-center justify-between gap-3 rounded-md border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-gray-700 transition hover:border-brand"
             >
               <span>
-                <strong class="font-semibold">Finish setting up your store</strong> — store name,
+                <strong class="font-semibold">Completa la configuración de tu tienda</strong> — store name,
                 payment status, and more.
               </span>
               <span aria-hidden="true" class="text-brand">&rarr;</span>
@@ -158,8 +158,8 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
         {
           Astro.locals.settings && paymentsInDemoMode(Astro.locals.settings) && (
             <div class="mb-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              <strong class="font-semibold">No real payment method configured.</strong> Only{' '}
-              <strong>Demo checkout</strong> can take orders right now — they're recorded and tagged{' '}
+              <strong class="font-semibold">Aún no hay un medio de pago real configurado.</strong> Solo{' '}
+              <strong>Pago de prueba</strong> está disponible. Los pedidos se registran y se marcan como{' '}
               <code class="rounded bg-amber-100 px-1 text-xs">demo</code>. Shoppers see setup links
               for Card &amp; Lightning until you add a key. Demo stays available alongside real rails.
             </div>
@@ -172,7 +172,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
               class="mb-6 flex items-center justify-between gap-3 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 transition hover:border-red-500"
             >
               <span>
-                <strong class="font-semibold">Shipping checkout is blocked by invalid configuration:</strong>{' '}
+                <strong class="font-semibold">El pago con envío está bloqueado por una configuración inválida:</strong>{' '}
                 {shippingIssue.reason}
               </span>
               <span aria-hidden="true">&rarr;</span>
@@ -186,8 +186,8 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
               class="mb-6 flex items-center justify-between gap-3 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 transition hover:border-red-500"
             >
               <span>
-                <strong class="font-semibold">Inventory needs attention.</strong>{' '}
-                {inventoryExceptionCount} paid order line{inventoryExceptionCount === 1 ? '' : 's'} arrived after its stock hold ended and could not be fully deducted. Open the affected orders and reconcile stock.
+                <strong class="font-semibold">Revisa el inventario.</strong>{' '}
+                {inventoryExceptionCount} registros de pedidos pagados requieren ajustar las existencias. Abre los pedidos afectados para conciliarlos.
               </span>
               <span aria-hidden="true">&rarr;</span>
             </a>

@@ -34,17 +34,17 @@ const STATUS: Record<OrderStatusFilter, string> = {
 };
 
 export const ORDER_STATUS_OPTIONS: { value: OrderStatusFilter; label: string }[] = [
-  { value: 'paid', label: 'Paid' },
-  { value: 'partially_refunded', label: 'Partially refunded' },
-  { value: 'refunded', label: 'Refunded' },
-  { value: 'pending', label: 'Unpaid' },
+  { value: 'paid', label: 'Pagado' },
+  { value: 'partially_refunded', label: 'Reembolso parcial' },
+  { value: 'refunded', label: 'Reembolsado' },
+  { value: 'pending', label: 'Sin pagar' },
 ];
 
 export const ORDER_METHOD_OPTIONS: { value: string; label: string }[] = [
-  { value: 'stripe', label: 'Card (Stripe)' },
+  { value: 'stripe', label: 'Tarjeta (Stripe)' },
   { value: 'lightning', label: 'Lightning' },
   { value: 'opennode', label: 'Bitcoin (OpenNode)' },
-  { value: 'demo', label: 'Demo' },
+  { value: 'demo', label: 'Pago de prueba' },
 ];
 
 const isStatus = (v: string | null): v is OrderStatusFilter =>

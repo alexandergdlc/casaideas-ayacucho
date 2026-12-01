@@ -24,9 +24,9 @@ const ready = (m: string) => m === "demo" || (!!settings && isMethodAvailable(m 
 const firstReady = methods.find(ready);
 const methodRows = methods.map((m) => ({ m, ready: ready(m), primary: m === firstReady }));
 const METHOD: Record<string, { label: string; hint: string; setupHint: string }> = {
-  stripe: { label: 'Pay with card', hint: 'Visa, Mastercard, Apple Pay & more', setupHint: 'Set up card payments' },
-  lightning: { label: 'Pay with Lightning ⚡', hint: 'Instant — from any Lightning wallet', setupHint: 'Set up Lightning' },
-  opennode: { label: 'Pay with Bitcoin', hint: 'On-chain or Lightning (OpenNode)', setupHint: 'Set up OpenNode' },
+  stripe: { label: 'Pagar con tarjeta', hint: 'Visa, Mastercard, Apple Pay & more', setupHint: 'Configurar pagos con tarjeta' },
+  lightning: { label: 'Pagar con Lightning ⚡', hint: 'Pago inmediato desde una billetera Lightning', setupHint: 'Configurar Lightning' },
+  opennode: { label: 'Pagar con Bitcoin', hint: 'En cadena o por Lightning (OpenNode)', setupHint: 'Configurar OpenNode' },
   demo: { label: 'Pago de prueba', hint: 'Registra un pedido de prueba sin cobro', setupHint: '' },
 };
 
@@ -105,11 +105,11 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
                   </span>
                   {l.availableStock <= 0 ? (
                     <span class="mt-1 block text-xs uppercase tracking-widest text-red-600">
-                      Out of stock
+                      Agotado
                     </span>
                   ) : l.qty > l.availableStock ? (
                     <span class="mt-1 block text-xs text-amber-700">
-                      Only {l.availableStock} available
+                      Solo quedan {l.availableStock} unidades
                     </span>
                   ) : null}
                 </span>

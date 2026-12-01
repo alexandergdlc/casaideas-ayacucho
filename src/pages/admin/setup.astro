@@ -91,18 +91,17 @@ const hasPassword = !!(await getSetting(env.DB, 'admin_password_hash'));
 const catalogEmpty = await catalogIsEmpty(env.DB);
 ---
 
-<AdminLayout title="Setup" active="dashboard">
+<AdminLayout title="Configuración inicial" active="dashboard">
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Set up your store</h1>
+    <h1 class="text-2xl font-bold">Configura tu tienda</h1>
     <p class="mt-1 text-sm text-gray-500">
-      A few first-run settings — you can change them any time in Settings. This just gets
-      you running.
+      Completa los datos iniciales. Puedes modificarlos más adelante desde Configuración.
     </p>
 
     <form method="POST" class="mt-8 space-y-6">
       {/* ── Store basics ─────────────────────────────────────────────────────── */}
       <section class="rounded-lg border border-line bg-white p-5">
-        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Store basics</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Datos de la tienda</h2>
         <div class="mt-4 flex flex-wrap items-end gap-3">
           <label class="flex flex-col gap-1 text-xs uppercase tracking-widest text-gray-400">
             Nombre de la tienda
@@ -114,7 +113,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
             />
           </label>
           <label class="flex flex-col gap-1 text-xs uppercase tracking-widest text-gray-400">
-            Store time zone
+            Zona horaria de la tienda
             <input
               type="text"
               name="time_zone"
@@ -123,7 +122,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
               list="tz-list"
               data-time-zone
               data-auto-detect={settings.timeZone ? 'false' : 'true'}
-              placeholder="Search e.g. America/New_York"
+              placeholder="Ejemplo: America/Lima"
               class="w-64 rounded-md border border-gray-300 px-3 py-2 text-sm normal-case tracking-normal focus:border-brand focus:outline-none"
             />
             <datalist id="tz-list">
@@ -133,7 +132,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
         </div>
         {timeZoneError && <p class="mt-2 text-xs text-red-600">{timeZoneError}</p>}
         <p class="mt-3 text-xs text-gray-400">
-          Currency stays a build-time setting (it's wired through every price) — set
+          La moneda se configura durante la compilación. Define
           <code class="rounded bg-gray-100 px-1">currency</code> in
           <code class="rounded bg-gray-100 px-1">src/config.ts</code>. Current:
           {' '}{cfg.currency.toUpperCase()}.
@@ -142,7 +141,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
 
       {/* ── Admin password ───────────────────────────────────────────────────── */}
       <section class="rounded-lg border border-line bg-white p-5">
-        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Admin password</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Contraseña del administrador</h2>
         <p class="mt-1 text-sm text-gray-500">
           Contraseña para <code class="rounded bg-gray-100 px-1">/admin/login</code> — stored hashed
           (PBKDF2), never plaintext.{' '}
@@ -167,9 +166,8 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
       <section class="rounded-lg border border-line bg-white p-5">
         <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Pagos</h2>
         <p class="mt-2 text-sm text-gray-500">
-          <strong>Demo</strong> checkout works right away. Set up real payment methods (card via
-          Stripe, Bitcoin Lightning, or OpenNode) whenever you're ready in
-          {' '}<strong>Settings → Payments</strong> — no need to do it now.
+          <strong>Demo</strong> está disponible desde el inicio. Puedes configurar pagos reales con Stripe, Lightning u OpenNode en
+          {' '}<strong>Configuración → Pagos</strong> — no need to do it now.
         </p>
       </section>
 
@@ -189,8 +187,8 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
             class="mt-0.5 rounded border-gray-300 text-brand focus:ring-brand"
           />
           <span>
-            Load the <strong>demo catalog</strong> — 30 sample products across 6 categories,
-            to explore the storefront. Leave unchecked to start empty and add your own.
+            Cargar el <strong>catálogo de prueba</strong> — 30 sample products across 6 categories,
+            para explorar la tienda. Deja la opción sin marcar si deseas empezar con un catálogo vacío.
           </span>
         </label>
       )}

@@ -53,15 +53,15 @@ const {
 
   <dialog
     data-picker-dialog
-    aria-label="Choose an image"
+    aria-label="Elegir una imagen"
     class="w-[min(56rem,92vw)] rounded-md border border-line p-0 backdrop:bg-black/40"
   >
     <div class="flex items-center justify-between border-b border-line px-5 py-4">
-      <h2 class="font-serif text-xl tracking-tight">Choose an image</h2>
+      <h2 class="font-serif text-xl tracking-tight">Elegir una imagen</h2>
       <button
         type="button"
         data-picker-close
-        aria-label="Close"
+        aria-label="Cerrar"
         class="text-2xl leading-none text-faint hover:text-brand"
       >
         &times;
@@ -82,7 +82,7 @@ const {
             data-picker-upload
             class="rounded-md bg-brand px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-on-brand hover:bg-brand-hover"
           >
-            Upload
+            Subir archivo
           </button>
         </div>
       )
@@ -91,7 +91,7 @@ const {
     <p data-picker-error class="hidden px-5 pt-3 text-sm text-red-700"></p>
 
     <div data-picker-grid class="grid max-h-[60vh] grid-cols-3 gap-4 overflow-y-auto p-5 sm:grid-cols-4">
-      <p class="col-span-full py-8 text-center text-sm text-muted">Loading…</p>
+      <p class="col-span-full py-8 text-center text-sm text-muted">Cargando…</p>
     </div>
 
     <div class="flex items-center justify-between border-t border-line px-5 py-3 text-xs">
@@ -102,14 +102,14 @@ const {
           data-picker-prev
           class="rounded-md border border-line px-3 py-1.5 uppercase tracking-widest text-muted disabled:opacity-40"
         >
-          Previous
+          Anterior
         </button>
         <button
           type="button"
           data-picker-next
           class="rounded-md border border-line px-3 py-1.5 uppercase tracking-widest text-muted disabled:opacity-40"
         >
-          Next
+          Siguiente
         </button>
       </span>
     </div>
@@ -160,7 +160,7 @@ const {
 
     async function load() {
       clearError();
-      grid.innerHTML = '<p class="col-span-full py-8 text-center text-sm text-muted">Loading…</p>';
+      grid.innerHTML = '<p class="col-span-full py-8 text-center text-sm text-muted">Cargando…</p>';
       let payload: PickerPage;
       try {
         const res = await fetch(`/api/admin/media?limit=${PAGE_SIZE}&offset=${offset}`, {
@@ -170,7 +170,7 @@ const {
         payload = (await res.json()) as PickerPage;
       } catch (err) {
         grid.innerHTML = '';
-        showError(err instanceof Error ? err.message : 'Could not load media.');
+        showError(err instanceof Error ? err.message : 'No se pudieron cargar las imágenes.');
         return;
       }
 
@@ -178,7 +178,7 @@ const {
       grid.innerHTML = '';
       if (payload.media.length === 0) {
         grid.innerHTML =
-          '<p class="col-span-full py-8 text-center text-sm text-muted">No images yet.</p>';
+          '<p class="col-span-full py-8 text-center text-sm text-muted">Todavía no hay imágenes.</p>';
       }
       for (const item of payload.media) {
         const button = document.createElement('button');
@@ -203,7 +203,7 @@ const {
       }
 
       const from = total === 0 ? 0 : offset + 1;
-      countEl.textContent = `${from}–${offset + payload.media.length} of ${total}`;
+      countEl.textContent = `${from}–${offset + payload.media.length} de ${total}`;
       prev.disabled = offset === 0;
       next.disabled = offset + PAGE_SIZE >= total;
     }
@@ -227,7 +227,7 @@ const {
     uploadBtn?.addEventListener('click', async () => {
       const input = root.querySelector<HTMLInputElement>('[data-picker-file]')!;
       const file = input.files?.[0];
-      if (!file) return showError('Choose a file first.');
+      if (!file) return showError('Selecciona un archivo primero.');
       clearError();
       uploadBtn.disabled = true;
       try {
@@ -239,12 +239,12 @@ const {
           body,
         });
         const payload = (await res.json()) as { error?: string };
-        if (!res.ok) throw new Error(payload.error ?? 'Upload failed.');
+        if (!res.ok) throw new Error(payload.error ?? 'No se pudo subir el archivo.');
         input.value = '';
         offset = 0; // newest first, so the upload lands on page one
         await load();
       } catch (err) {
-        showError(err instanceof Error ? err.message : 'Upload failed.');
+        showError(err instanceof Error ? err.message : 'No se pudo subir el archivo.');
       } finally {
         uploadBtn.disabled = false;
       }

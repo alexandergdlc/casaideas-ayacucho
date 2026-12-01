@@ -54,9 +54,9 @@ export const POST: APIRoute = async ({ request, cookies, url, redirect }) => {
     const chosen = wanted ? variants.find((v) => v.public_id === wanted) : undefined;
     if (!chosen) {
       if (partial) return new Response(null, { status: 204 });
-      const label = product.variant_label || 'option';
+      const label = product.variant_label || 'variante';
       return redirect(
-        `/products/${product.slug}?error=${encodeURIComponent(`Please choose a ${label}.`)}`,
+        `/products/${product.slug}?error=${encodeURIComponent(`Elige una opción de ${label}.`)}`,
         303,
       );
     }

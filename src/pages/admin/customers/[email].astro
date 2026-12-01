@@ -1,4 +1,5 @@
 ---
+import { orderStatusLabel } from '../../../features/orders/statusLabel';
 import { env } from 'cloudflare:workers';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { formatPrice, formatDate, getConfig } from '../../../config';
@@ -12,7 +13,7 @@ const summary = email ? await getCustomerSummary(env.DB, email) : null;
 
 // Unknown email (no orders) → 404, so the page can't be used to probe addresses.
 if (!summary) {
-  return new Response('Not found', { status: 404 });
+  return new Response('No encontrado', { status: 404 });
 }
 
 const PAGE_SIZE = 50;
@@ -43,10 +44,10 @@ const timeZone = Astro.locals.settings?.timeZone ?? getConfig().timeZone;
   <table class="admin-table w-full text-left text-sm">
     <thead>
       <tr class="border-b border-line text-xs uppercase tracking-widest text-gray-400">
-        <th class="py-3 pr-4 font-normal">Order</th>
+        <th class="py-3 pr-4 font-normal">Pedido</th>
         <th class="py-3 pr-4 font-normal">Total</th>
-        <th class="py-3 pr-4 font-normal">Status</th>
-        <th class="py-3 font-normal">When</th>
+        <th class="py-3 pr-4 font-normal">Estado</th>
+        <th class="py-3 font-normal">Fecha</th>
       </tr>
     </thead>
     <tbody>
@@ -62,8 +63,8 @@ const timeZone = Astro.locals.settings?.timeZone ?? getConfig().timeZone;
               </a>
             </td>
             <td data-label="Total" class="py-3 pr-4 tabular-nums">{formatPrice(o.amount_total_cents, o.currency)}</td>
-            <td data-label="Status" class="py-3 pr-4">{o.status}</td>
-            <td data-label="When" class="py-3 text-gray-500">{formatDate(o.created_at, undefined, timeZone)}</td>
+            <td data-label="Estado" class="py-3 pr-4">{orderStatusLabel(o.status)}</td>
+            <td data-label="Fecha" class="py-3 text-gray-500">{formatDate(o.created_at, undefined, timeZone)}</td>
           </tr>
         ))
       }

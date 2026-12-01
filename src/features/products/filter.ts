@@ -14,14 +14,14 @@ export interface ProductFilters {
 }
 
 export const PRODUCT_STATUS_OPTIONS: { value: 'active' | 'inactive'; label: string }[] = [
-  { value: 'active', label: 'Active' },
-  { value: 'inactive', label: 'Hidden' },
+  { value: 'active', label: 'Activo' },
+  { value: 'inactive', label: 'Oculto' },
 ];
 
 export const PRODUCT_STOCK_OPTIONS: { value: StockState; label: string }[] = [
-  { value: 'in', label: 'In stock' },
-  { value: 'low', label: `Low stock (≤ ${LOW_STOCK})` },
-  { value: 'out', label: 'Out of stock' },
+  { value: 'in', label: 'Disponible' },
+  { value: 'low', label: `Pocas unidades (≤ ${LOW_STOCK})` },
+  { value: 'out', label: 'Agotado' },
 ];
 
 // The same boundaries stockState() uses for display, so a product badged "Low"

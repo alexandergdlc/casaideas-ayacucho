@@ -32,20 +32,20 @@ export interface PageLayoutPreset {
 
 export const PAGE_LAYOUTS = {
   standard: {
-    label: 'Standard',
-    hint: 'Narrow column, left-aligned title. Best for policies, shipping, and returns.',
+    label: 'Estándar',
+    hint: 'Columna estrecha y título a la izquierda. Útil para políticas, envíos y devoluciones.',
     measure: '48rem',
     titleAlign: 'left',
   },
   editorial: {
     label: 'Editorial',
-    hint: 'Narrow column, centred title. Best for About and brand-story pages.',
+    hint: 'Columna estrecha y título centrado. Útil para información sobre la tienda.',
     measure: '48rem',
     titleAlign: 'center',
   },
   wide: {
-    label: 'Wide',
-    hint: 'Full width, left-aligned title. Best for size charts, tables, and image grids.',
+    label: 'Ancho',
+    hint: 'Ancho completo y título a la izquierda. Útil para tablas y galerías.',
     measure: '72rem',
     titleAlign: 'left',
   },

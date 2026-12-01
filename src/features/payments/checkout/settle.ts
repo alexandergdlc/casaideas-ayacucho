@@ -23,8 +23,8 @@ export interface DemoSettleResult {
 }
 
 const DECLINE: Record<string, string> = {
-  insufficient: 'Payment declined — insufficient funds. (Simulated)',
-  decline: 'Payment declined — your card was declined. (Simulated)',
+  insufficient: 'Pago rechazado por fondos insuficientes. (Simulación)',
+  decline: 'Pago rechazado por la tarjeta. (Simulación)',
 };
 
 /**
