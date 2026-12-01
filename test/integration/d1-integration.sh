@@ -458,7 +458,7 @@ if ! grep -q '<link rel="canonical" href="https://canonical.example/"' "$storefr
   echo "D1 integration failed: storefront canonical did not use CANONICAL_ORIGIN" >&2
   exit 1
 fi
-if grep -q 'Cart (1)' "$storefront_body"; then
+if grep -q 'Carrito (1)' "$storefront_body"; then
   echo "D1 integration failed: shared storefront leaked a personalized cart count" >&2
   exit 1
 fi
