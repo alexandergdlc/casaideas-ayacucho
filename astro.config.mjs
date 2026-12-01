@@ -41,7 +41,7 @@ const themeStamp = {
 export default defineConfig({
   output: 'server',
   // Authentication and carts use their own cookies; no Astro session binding is needed.
-  session: { driver: 'memory' },
+  session: { driver: { entrypoint: 'unstorage/drivers/memory' } },
   integrations: [themeStamp],
   // Replaced by the equivalent middleware guard so the bearer-capability
   // /pay/otk_… form can support clients that omit Origin without weakening

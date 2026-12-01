@@ -100,6 +100,7 @@ try {
       <legend class="px-1 text-xs font-medium text-muted">Tarjeta de prueba</legend>
       <input
         type="text"
+        readonly
         value="4242 4242 4242 4242"
         inputmode="numeric"
         aria-label="Número de tarjeta"
@@ -108,12 +109,14 @@ try {
       <div class="flex gap-2">
         <input
           type="text"
+          readonly
           value="12 / 34"
           aria-label="Vencimiento"
           class="w-1/2 rounded-md border border-line px-3 py-2 font-mono text-sm text-muted"
         />
         <input
           type="text"
+          readonly
           value="123"
           aria-label="Código de seguridad"
           class="w-1/2 rounded-md border border-line px-3 py-2 font-mono text-sm text-muted"
@@ -123,7 +126,7 @@ try {
 
     <div>
       <label class="mb-1 block text-xs font-medium text-muted" for="outcome">
-        Simulate outcome
+        Resultado de la prueba
       </label>
       <select
         id="outcome"

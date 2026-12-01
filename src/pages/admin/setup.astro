@@ -37,8 +37,8 @@ if (Astro.request.method === 'POST') {
   }
 
   // Validate everything BEFORE persisting anything, so a bad field never half-saves.
-  if (!tz) timeZoneError = 'Enter a valid IANA time zone, such as UTC or America/New_York.';
-  if (pw && pw.length < MIN_PW) passwordError = `Password must be at least ${MIN_PW} characters.`;
+  if (!tz) timeZoneError = 'Ingresa una zona horaria válida, como America/Lima.';
+  if (pw && pw.length < MIN_PW) passwordError = `La contraseña debe tener al menos ${MIN_PW} caracteres.`;
   // Finishing without any admin credential would strand the operator (the bootstrap
   // gate keeps bouncing /admin back here, and this page stays public). Require a
   // password — unless one's already set, Access fronts /admin, or this is local dev.
@@ -146,17 +146,17 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
         <p class="mt-1 text-sm text-gray-500">
           Contraseña para <code class="rounded bg-gray-100 px-1">/admin/login</code> — stored hashed
           (PBKDF2), never plaintext.{' '}
-          {hasPassword ? 'A password is already set; leave blank to keep it.' : 'Required to finish.'}
+          {hasPassword ? 'Deja el campo vacío para conservar la contraseña actual.' : 'Campo obligatorio.'}
           {' '}Cloudflare Access is the recommended production auth; this is the simpler stopgap.
         </p>
         <label class="mt-4 flex flex-col gap-1 text-xs uppercase tracking-widest text-gray-400">
-          {hasPassword ? 'New password (optional)' : 'New password'}
+          {hasPassword ? 'Nueva contraseña (opcional)' : 'Nueva contraseña'}
           <input
             type="password"
             name="admin_password"
             autocomplete="new-password"
             minlength="8"
-            placeholder="at least 8 characters"
+            placeholder="Al menos 8 caracteres"
             class="w-64 rounded-md border border-gray-300 px-3 py-2 text-sm normal-case tracking-normal focus:border-brand focus:outline-none"
           />
         </label>
@@ -165,7 +165,7 @@ const catalogEmpty = await catalogIsEmpty(env.DB);
 
       {/* ── Payments (configured later in Settings — not needed to get running) ─ */}
       <section class="rounded-lg border border-line bg-white p-5">
-        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Payments</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Pagos</h2>
         <p class="mt-2 text-sm text-gray-500">
           <strong>Demo</strong> checkout works right away. Set up real payment methods (card via
           Stripe, Bitcoin Lightning, or OpenNode) whenever you're ready in

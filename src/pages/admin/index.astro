@@ -26,13 +26,13 @@ const cards = [
     value: formatPrice(stats.revenue_cents),
     sub: stats.refunded_cents > 0 ? `${formatPrice(stats.refunded_cents)} refunded` : null,
   },
-  { label: 'Orders', value: String(stats.count), sub: null },
-  { label: 'Products', value: String(productCount), sub: null },
+  { label: 'Pedidos', value: String(stats.count), sub: null },
+  { label: 'Productos', value: String(productCount), sub: null },
   { label: 'Customers', value: String(customerCount), sub: null },
 ];
 ---
 
-<AdminLayout title="Dashboard" active="dashboard">
+<AdminLayout title="Resumen" active="dashboard">
   <h1 class="mb-8 font-serif text-3xl tracking-tight">Dashboard</h1>
 
   <div class="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
