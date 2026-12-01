@@ -40,7 +40,7 @@ if (!order) {
 const num = orderReference(order.public_id, order.id, getConfig().orderNumber);
 // Human label for the rail the order was paid on (NULL = legacy/unknown).
 const PAYMENT_LABELS: Record<string, string> = {
-  stripe: 'Card (Stripe)',
+  stripe: 'Tarjeta (Stripe)',
   lightning: 'Lightning',
   opennode: 'Bitcoin (OpenNode)',
   demo: 'Prueba sin cobro',
@@ -187,7 +187,7 @@ const willEmailCustomer =
         <div class="mt-4 space-y-3">
           {inventoryExceptions.filter((entry) => !entry.resolved_at).map((entry) => (
             <form method="post" action={`/api/admin/orders/${publicId}`} class="flex flex-wrap items-center justify-between gap-3 rounded border border-red-200 bg-white/60 p-3">
-              <span><strong>{items.find((item) => item.product_id === entry.product_id && item.variant_id === entry.variant_id)?.name ?? 'Order item'}</strong>: ordered {entry.requested_qty}, only {entry.consumed_qty} available at settlement ({entry.shortfall_qty} oversold).</span>
+              <span><strong>{items.find((item) => item.product_id === entry.product_id && item.variant_id === entry.variant_id)?.name ?? 'Artículo del pedido'}</strong>: {entry.requested_qty} unidades pedidas, {entry.consumed_qty} disponibles al cobrar ({entry.shortfall_qty} vendidas de más).</span>
               <input type="hidden" name="_action" value="resolve_inventory_exception" />
               <input type="hidden" name="exception_id" value={entry.public_id} />
               <button class="rounded border border-red-400 px-3 py-1.5 font-medium hover:bg-red-100">Marcar como conciliado</button>
@@ -451,8 +451,8 @@ const willEmailCustomer =
                   <p class="text-xs text-gray-500">
                     Al comprar se carga tu cuenta de Shippo, se guarda el seguimiento y el pedido se marca como completado.{' '}
                     {willEmailCustomer
-                      ? 'The customer is emailed the tracking details.'
-                      : 'No customer email will be sent (demo order or no email on file).'}
+                      ? 'El cliente recibe por correo los datos de seguimiento.'
+                      : 'No se enviará correo al cliente porque el pedido es de prueba o no hay un correo registrado.'}
                   </p>
                 </form>
                 <form method="POST" action={`/api/admin/orders/${order.public_id}`} id="label-discard">
@@ -562,7 +562,7 @@ const willEmailCustomer =
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <span class="font-medium text-gray-800">
                     {attempt.outcome === 'force_discarded'
-                      ? 'Force-discarded'
+                      ? 'Descartado manualmente'
                       : attempt.outcome.charAt(0).toUpperCase() + attempt.outcome.slice(1)}
                   </span>
                   <time datetime={`${attempt.settled_at.replace(' ', 'T')}Z`}>
@@ -612,7 +612,7 @@ const willEmailCustomer =
         <form
           method="POST"
           action={`/api/admin/orders/${order.public_id}`}
-          onsubmit={`return confirm('Email ${order.email} a fresh order link? Every previously shared link for this order stops working immediately.')`}
+          onsubmit={`return confirm('¿Enviar un nuevo enlace a ${order.email}? Los enlaces anteriores dejarán de funcionar de inmediato.')`}
         >
           <input type="hidden" name="_action" value="reissue_link" />
           <button
