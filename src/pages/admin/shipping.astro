@@ -259,15 +259,12 @@ const label = (path: string) => `text-xs uppercase tracking-widest text-gray-500
   )}
   {prepopulated && (
     <div class="mb-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      Esta tienda todavía usa la configuración de envíos de <code class="text-xs">store.config.ts</code>,
-      which allows things the editor does not. The problems are marked below — fix them, then save
-      to take ownership in Admin.
+      Esta tienda todavía usa la configuración de envíos de <code class="text-xs">store.config.ts</code>. Revisa los problemas marcados abajo. Corrígelos y guarda para gestionar las tarifas desde este panel.
     </div>
   )}
   {isFirstSave && !prepopulated && (
     <p class="mb-6 rounded-md border border-line bg-white/60 px-4 py-3 text-sm text-gray-600">
-      La configuración actual proviene de <code class="text-xs">store.config.ts</code>. Saving here moves
-      ownership to Admin — from then on this page is the source of truth.
+      La configuración actual proviene de <code class="text-xs">store.config.ts</code>. Al guardar, podrás gestionar las tarifas directamente desde este panel.
     </p>
   )}
 
@@ -279,7 +276,7 @@ const label = (path: string) => `text-xs uppercase tracking-widest text-gray-500
     <section class="rounded-md border border-line bg-white/60 p-4">
       <label class="flex items-center gap-3 text-sm">
         <input type="checkbox" name="enabled" value="1" checked={model.enabled} class="size-4" />
-        <span><strong class="font-semibold">Ofrecer envíos</strong> — collect an address and charge for delivery.</span>
+        <span><strong class="font-semibold">Ofrecer envíos</strong> para pedir una dirección y cobrar el envío.</span>
       </label>
       <div class="mt-4 flex flex-wrap items-end gap-3">
         <label class="block">

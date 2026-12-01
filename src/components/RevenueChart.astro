@@ -22,7 +22,7 @@ const md = (day: string) => day.slice(5); // MM-DD
 <div>
   <div class="mb-3 flex items-baseline justify-between">
     <h2 class="text-xs uppercase tracking-widest text-faint">
-      Ingresos &middot; últimos {data.length} days
+      Ingresos &middot; últimos {data.length} días
     </h2>
     <span class="text-xs text-faint">
       {formatPrice(total)} &middot; {orders} {orders === 1 ? 'order' : 'orders'}
@@ -34,7 +34,7 @@ const md = (day: string) => day.slice(5); // MM-DD
     preserveAspectRatio="none"
     class="h-40 w-full"
     role="img"
-    aria-label={`Daily revenue for the last ${data.length} days`}
+    aria-label={`Daily revenue for the last ${data.length} días`}
   >
     {
       data.map((d, i) => {

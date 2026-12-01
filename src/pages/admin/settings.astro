@@ -625,8 +625,7 @@ const sections = [
         }
       </div>
       <p class="mt-3 text-xs text-gray-400">
-        Replaces the store name in the header. Removing it restores the text name. Saving
-        purges affected storefront pages; a 10-minute TTL bounds a transient purge failure.
+        Sustituye el nombre de la tienda en el encabezado. Si quitas el logotipo, se vuelve a mostrar el nombre. Al guardar se limpia la caché. Si falla temporalmente, vence en 10 minutos.
       </p>
     </form>
 
@@ -676,9 +675,7 @@ const sections = [
       {
         catalogOrphaned && (
           <p class="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            La lista de productos se trasladó a <code>/products</code> when you set a custom home page,
-            and no menu links to it — shoppers currently have no way to reach your catalog. Add
-            a Catalog item in{' '}
+            La lista de productos se trasladó a <code>/products</code> al elegir una página de inicio personalizada. Ningún menú enlaza al catálogo. Añade ese enlace en{' '}
             <a href="/admin/navigation" class="underline hover:text-brand">
               Navegación
             </a>
@@ -687,10 +684,7 @@ const sections = [
         )
       }
       <p class="mt-3 text-xs text-gray-400">
-        Only published pages and active products are listed. If the one you pick is later
-        unpublished or deleted, the home page falls back to the product list rather than
-        breaking. Saving purges affected storefront pages; a 10-minute TTL bounds a
-        transient purge failure.
+        Solo se muestran páginas publicadas y productos activos. Si el contenido elegido se retira, se muestra la lista de productos. Al guardar se limpia la caché de las páginas afectadas.
       </p>
       <button
         type="submit"
@@ -930,15 +924,13 @@ const sections = [
   <section id="payments" class="mt-10 scroll-mt-16">
     <h2 class="mb-2 text-lg font-bold">Pagos</h2>
     <p class="mb-4 text-sm text-gray-500">
-      Each method's config and keys are grouped together below. A method goes live once its key
-      (and, for Lightning, its node URL) is set; Demo is always available. Keys are stored
-      encrypted in D1 — write-only, never shown again.
+      Configura cada medio de pago y sus claves. Lightning también requiere la URL del nodo. El pago de prueba siempre está disponible. Las claves se guardan cifradas en D1 y quedan ocultas después de guardarlas.
     </p>
 
     {
       !vault && (
         <p class="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-          Las claves se cifran mediante <code>SECRETS_KEK</code> , un secreto del Worker que aún debes configurar. Por ahora solo está disponible el pago de prueba. Para configurarlo usa<code>openssl rand -base64 32 | wrangler secret put SECRETS_KEK</code>), then redeploy.
+          Las claves se cifran mediante <code>SECRETS_KEK</code> , un secreto del Worker que aún debes configurar. Por ahora solo está disponible el pago de prueba. Para configurarlo usa<code>openssl rand -base64 32 | wrangler secret put SECRETS_KEK</code> y vuelve a desplegar.
         </p>
       )
     }
@@ -959,7 +951,7 @@ const sections = [
                 selected={payments.provider === row.m}
                 disabled={!row.enabled}
               >
-                {row.label}{row.enabled ? '' : ' — unavailable'}
+                {row.label}{row.enabled ? '' : ' — no disponible'}
               </option>
             ))
           }
@@ -1225,7 +1217,7 @@ const sections = [
     <h2 class="mb-2 text-lg font-bold">Protección contra bots</h2>
     <p class="mb-4 text-sm text-gray-500">
       Cloudflare Turnstile protege el inicio de sesión de administradores y clientes. Está desactivado inicialmente y requiere un <a href="https://dash.cloudflare.com/?to=/:account/turnstile" class="text-accent underline">widget de Turnstile</a>
-      (sitekey + secret). Cloudflare's always-pass test keys work for local trials.
+      (clave pública y secreto). Para probar en local puedes usar las claves de prueba de Cloudflare.
     </p>
 
     <form method="POST" class="mb-10 space-y-4 rounded-lg border border-gray-200 bg-white p-4">
@@ -1283,7 +1275,7 @@ const sections = [
             vectorBindingsReady ? (
               <p class="text-xs text-gray-500">
                 {searchProvider === 'vector'
-                  ? 'On — results are ranked by meaning (hybrid with keyword). Reindex after turning on or after bulk product changes.'
+                  ? 'Activada. Los resultados combinan significado y palabras clave. Vuelve a indexar después de activarla o de modificar muchos productos.'
                   : 'Off — using keyword search (FTS5). Turn on to also match by meaning.'}
               </p>
             ) : (
@@ -1341,8 +1333,8 @@ const sections = [
             </form>
             <span class="text-xs text-gray-400" data-reindex-status aria-live="polite">
               {reindexCursor !== ''
-                ? `${reindexProcessed} products complete. Continue with the next batch.`
-                : 'Embeds every product into Vectorize in small batches. Run once after turning this on, or to backfill.'}
+                ? `${reindexProcessed} productos indexados. Continúa con el siguiente lote.`
+                : 'Indexa los productos en Vectorize en lotes pequeños. Ejecútalo tras activarlo o para indexar productos existentes.'}
             </span>
           </div>
         )
@@ -1354,8 +1346,7 @@ const sections = [
   <section id="build-time" class="mt-10 scroll-mt-16">
     <h2 class="mb-2 text-lg font-bold">Configuración de compilación</h2>
     <p class="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-      Los siguientes ajustes <strong>se aplican durante la compilación</strong> (kept in code so the template clones
-      cleanly). Change the value shown, then redeploy with <code>npm run deploy</code>.
+      Los siguientes ajustes <strong>se aplican durante la compilación</strong> . Modifica los valores y vuelve a desplegar con <code>npm run deploy</code>.
     </p>
     <dl class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white">
       <div class="grid grid-cols-3 gap-4 px-4 py-4">
@@ -1363,8 +1354,7 @@ const sections = [
         <dd class="col-span-2">
           <p class="mb-1">{currency.toUpperCase()} — e.g. {formatPrice(2500)}</p>
           <p class="text-sm text-gray-500">
-            Cambia <code>currency</code> in <code>src/store.config.ts</code>. Drives all price formatting,
-            the new-product default, and checkout.
+            Cambia <code>currency</code> in <code>src/store.config.ts</code>. Controla el formato de los precios, la moneda inicial de nuevos productos y el pago.
           </p>
         </dd>
       </div>

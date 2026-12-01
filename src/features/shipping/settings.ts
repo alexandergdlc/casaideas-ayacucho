@@ -286,14 +286,14 @@ export function validateShippingDocument(doc: RuntimeShippingConfig): ShippingVa
           field: 'label',
           message: 'Another rate in this zone uses this label.',
         });
-      } else if (freeOver != null && label.toLowerCase() === FREE_SHIPPING_LABEL.toLowerCase()) {
+      } else if (freeOver != null && [FREE_SHIPPING_LABEL.toLowerCase(), 'free shipping'].includes(label.toLowerCase())) {
         // The free option is synthesized under this exact label; a configured rate
         // sharing it would make the shopper's choice ambiguous at settlement.
         errors.push({
           zoneIndex,
           rateIndex,
           field: 'label',
-          message: `"${FREE_SHIPPING_LABEL}" is reserved while a free-shipping threshold is set.`,
+          message: `"${FREE_SHIPPING_LABEL}" es un nombre reservado mientras haya un importe mínimo para el envío gratis.`,
         });
       } else {
         labels.add(label.toLowerCase());

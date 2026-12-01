@@ -264,7 +264,7 @@ describe('validateShippingDocument', () => {
         },
       ],
     });
-    expect(messages(collide).some((m) => /reserved/.test(m))).toBe(true);
+    expect(messages(collide).some((m) => /reservado/.test(m))).toBe(true);
   });
   it('enforces the five-option ceiling with the synthesized free option', () => {
     const rates = ['A', 'B', 'C', 'D', 'E'].map((label) => ({
