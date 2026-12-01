@@ -3,6 +3,8 @@ INSERT OR IGNORE INTO categories (name, slug) VALUES ('Papelería','papeleria'),
 
 INSERT OR IGNORE INTO settings (key,value) VALUES ('payment_provider','demo'), ('payment_methods_disabled','stripe,lightning,opennode'), ('email_enabled','0'), ('announcement','Papelería y accesorios de escritorio · Ayacucho, Perú');
 
+INSERT OR IGNORE INTO settings (key,value) VALUES ('setup_complete','1');
+
 INSERT OR IGNORE INTO media (image_key, original_name, mime_type, size_bytes) VALUES ('catalogo/libreta-botanica.jpg', 'libreta-botanica.jpg', 'image/jpeg', 38195);
 
 INSERT INTO products (name,slug,description,price_cents,stock,currency,image_key) SELECT 'Libreta Botánica A5','libreta-botanica','Tapa dura verde salvia y espiral metálico. Ideal para notas, listas y bocetos.',2490,35,'pen','catalogo/libreta-botanica.jpg' WHERE NOT EXISTS (SELECT 1 FROM products WHERE slug='libreta-botanica');
@@ -38,3 +40,31 @@ INSERT OR IGNORE INTO media (image_key, original_name, mime_type, size_bytes) VA
 INSERT INTO products (name,slug,description,price_cents,stock,currency,image_key) SELECT 'Soporte plegable Lila','soporte-lila','Soporte de aluminio ligero que eleva la pantalla y se guarda plano.',7490,16,'pen','catalogo/soporte-lila.jpg' WHERE NOT EXISTS (SELECT 1 FROM products WHERE slug='soporte-lila');
 
 INSERT OR IGNORE INTO product_categories (product_id,category_id) SELECT p.id,c.id FROM products p CROSS JOIN categories c WHERE p.slug='soporte-lila' AND c.slug='accesorios';
+
+UPDATE categories
+SET public_id = 'cat_' || lower(hex(randomblob(5)))
+WHERE public_id IS NULL AND slug IN ('papeleria','organizacion','accesorios');
+
+UPDATE products
+SET public_id = 'prod_' || lower(hex(randomblob(5)))
+WHERE public_id IS NULL AND slug IN (
+  'libreta-botanica','lapiceros-gel','portalapices-terracota',
+  'organizador-bambu','tapete-oliva','soporte-lila'
+);
+
+UPDATE media
+SET public_id = 'med_' || lower(hex(randomblob(5)))
+WHERE public_id IS NULL AND image_key IN (
+  'catalogo/libreta-botanica.jpg','catalogo/lapiceros-gel.jpg',
+  'catalogo/portalapices-terracota.jpg','catalogo/organizador-bambu.jpg',
+  'catalogo/tapete-oliva.jpg','catalogo/soporte-lila.jpg'
+);
+
+INSERT INTO product_images (product_id, image_key, position, alt, public_id)
+SELECT p.id, p.image_key, 0, p.name, 'pimg_' || lower(hex(randomblob(5)))
+FROM products p
+WHERE p.slug IN (
+  'libreta-botanica','lapiceros-gel','portalapices-terracota',
+  'organizador-bambu','tapete-oliva','soporte-lila'
+) AND p.image_key IS NOT NULL
+AND NOT EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id);
