@@ -19,10 +19,21 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
 
   // Absent under `astro dev`; src/env.d.ts merges Cloudflare's `.default` onto
   // the browser CacheStorage surface used by Astro's DOM types.
-  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const cache = !request.headers.has('range') && typeof caches !== 'undefined'
+    ? caches.default
+    : null;
+  // The image route ignores query strings. Use one entry per object and keep
+  // visitor headers (including cookies) outside the shared cache key.
+  const cacheUrl = new URL(request.url);
+  cacheUrl.search = '';
+  const cacheKey = new Request(cacheUrl);
   if (cache) {
-    const hit = await cache.match(request);
-    if (hit) return hit;
+    const hit = await cache.match(cacheKey);
+    if (hit) {
+      const response = new Response(hit.body, hit);
+      response.headers.set('X-Image-Cache', 'HIT');
+      return response;
+    }
   }
 
   const obj = await getStorage().get(key);
@@ -38,7 +49,10 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
   // Store without blocking the response; waitUntil keeps the put alive after we
   // return. Only reachable in the Workers runtime (cache + cfContext both present).
   if (cache && locals.cfContext) {
-    locals.cfContext.waitUntil(cache.put(request, response.clone()));
+    locals.cfContext.waitUntil(cache.put(cacheKey, response.clone()).catch((error) => {
+      console.warn('Unable to cache product image', error);
+    }));
+    response.headers.set('X-Image-Cache', 'MISS');
   }
   return response;
 };

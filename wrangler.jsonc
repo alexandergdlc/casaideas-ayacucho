@@ -2,10 +2,8 @@
 	// Committed default config. Read by the one-click "Deploy to Cloudflare" button
 	// (which provisions D1 + R2 and rewrites database_id) AND by local `astro dev`.
 	//
-	// FREE-PLAN DEFAULT: D1 + R2 only — both on the Cloudflare free plan. Optional
-	// integrations (Images, Workers AI + Vectorize for semantic search, Cloudflare
-	// Email) are commented below; uncomment + redeploy to enable. Every one degrades
-	// gracefully when its binding is absent, so the store runs without them.
+	// D1, R2, Workers AI and Vectorize fit within the Workers Free allowances.
+	// Search falls back to D1 keyword results when the AI bindings are unavailable.
 	//
 	// `main` points at a custom entrypoint that re-exports Astro's fetch handler
 	// and adds `scheduled` for the cron below; the adapter still builds the app.
@@ -90,11 +88,10 @@
 			"bucket_name": "casaideas-ayacucho-files"
 		}
 	],
-	// Optional integrations — uncomment + redeploy to enable (see README → Search,
-	// Settings). Each is just a binding; the code checks for it and falls back.
+	"ai": { "binding": "AI" },
+	"vectorize": [{ "binding": "VECTORIZE", "index_name": "casaideas-ayacucho-productos-bge-m3" }],
+	// Optional integrations — uncomment + redeploy to enable.
 	//   "images": { "binding": "IMAGES" },
-	//   "ai": { "binding": "AI" },
-	//   "vectorize": [{ "binding": "VECTORIZE", "index_name": "minshop-products" }],
 	//   "send_email": [{ "name": "EMAIL" }],
 	//
 	// Serve product images from an R2 custom domain (bypasses the Worker /images

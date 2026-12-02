@@ -72,7 +72,8 @@ export function createVectorSearch(d: VectorSearchDeps): SearchProvider {
       const trimmed = normalizeSearchQuery(query);
       if (!trimmed) return { products: [], total: 0, correctedTo: null };
 
-      const vector = await embedText(d.ai, d.model, QUERY_INSTRUCTION + trimmed);
+      const input = d.model === '@cf/baai/bge-m3' ? trimmed : QUERY_INSTRUCTION + trimmed;
+      const vector = await embedText(d.ai, d.model, input);
       const res = await d.index.query(vector, { topK: d.topK });
       const excluded = new Set(options.excludeIds ?? []);
       const ids = res.matches

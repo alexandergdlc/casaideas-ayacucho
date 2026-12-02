@@ -19,6 +19,10 @@ export const storeOverrides: DeepPartial<SiteConfig> = {
   storeName: 'CASAIDEAS AYACUCHO',
   currency: 'pen',
   timeZone: 'America/Lima',
+  search: {
+    provider: 'vector',
+    embeddingModel: '@cf/baai/bge-m3',
+  },
   shipping: {
     zones: [{
       countries: ['PE'],

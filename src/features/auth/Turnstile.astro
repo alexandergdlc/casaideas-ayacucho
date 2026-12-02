@@ -12,7 +12,7 @@ const siteKey = s?.turnstileEnabled ? (s?.turnstileSiteKey ?? undefined) : undef
 {
   siteKey && (
     <Fragment>
-      <div class="cf-turnstile" data-sitekey={siteKey} data-action="turnstile-spin-v1" />
+      <div class="cf-turnstile" data-sitekey={siteKey} data-action="turnstile-spin-v1" data-language="es" />
       <script is:inline async src="https://challenges.cloudflare.com/turnstile/v0/api.js" />
     </Fragment>
   )
