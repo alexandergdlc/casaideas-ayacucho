@@ -41,6 +41,8 @@
 	"cache": {
 		"enabled": false
 	},
+	// Keep this flag in sync with cache.enabled. Image caching is independent.
+	"vars": { "WORKERS_PAGE_CACHE_DISABLED": "1" },
 	// Native Workers rate limiting. Namespace ids are account-scoped; keys also
 	// include the hostname so multiple stores can safely share these namespaces.
 	"ratelimits": [

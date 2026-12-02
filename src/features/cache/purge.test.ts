@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { env } from '../../../test/helpers/cloudflare-workers-stub';
 import {
   purgeCacheTags,
   purgeEntireCache,
@@ -13,6 +14,18 @@ const result = (success: boolean): CachePurgeResult => ({
 });
 
 describe('Workers cache purge', () => {
+  it('skips content and stock purges when the entrypoint page cache is disabled', async () => {
+    const purge = vi.fn(async () => result(false));
+    env.WORKERS_PAGE_CACHE_DISABLED = '1';
+    try {
+      await purgeProductCache(['prod_a'], { purge });
+      await purgeStockProductCache(['prod_a'], { purge });
+      expect(purge).not.toHaveBeenCalled();
+    } finally {
+      delete env.WORKERS_PAGE_CACHE_DISABLED;
+    }
+  });
+
   it('purges normalized tags once on success', async () => {
     const purge = vi.fn(async () => result(true));
     await purgeCacheTags(['shell', 'catalog', 'shell'], { purge });

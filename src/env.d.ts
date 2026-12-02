@@ -43,6 +43,7 @@ declare namespace App {
 
 declare namespace Cloudflare {
   interface Env {
+    WORKERS_PAGE_CACHE_DISABLED?: string;
     DB: import('@cloudflare/workers-types').D1Database;
     BUCKET: import('@cloudflare/workers-types').R2Bucket;
     FILES: import('@cloudflare/workers-types').R2Bucket;
